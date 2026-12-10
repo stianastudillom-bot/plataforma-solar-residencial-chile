@@ -1,0 +1,5 @@
+﻿ID;Escenario;Viabilidad;Motivo Inviabilidad;Variable Modificada;N° Paneles;Potencia kWp;Perfil Consumo;Inclinacion Grados;Acimut Grados;Generacion Anual kWh;Consumo Anual kWh;Autoconsumo Anual kWh;Excedentes Anuales kWh;Compra Red kWh;Autosuficiencia %;Autoconsumo %;Ahorro Neto Anual CLP;Delta Generacion vs E0 kWh;Delta Autosuficiencia vs E0 %;Delta Ahorro vs E0 CLP
+E0;"E0: Base (8 paneles)";Viable;"";"Ninguna (Caso de referencia base)";8;3.52;vespertino;30;0;3874.1;1907.0;721.3;3152.7;1185.7;37.8;18.6;461857;0.0;0.0;N/A
+E1;"E1: Reducción (7 paneles)";Viable;"";"Potencia instalada: N - 1 = 7 paneles";7;3.08;vespertino;30;0;3389.8;1907.0;712.6;2677.2;1194.4;37.4;21.0;406867;-484.3;-0.4;-54990
+E2;"E2: Ampliación (9 paneles)";Viable;"";"Potencia instalada: N + 1 = 9 paneles";9;3.96;vespertino;30;0;4358.3;1907.0;728.9;3629.4;1178.1;38.2;16.7;516763;484.2;0.4;54906
+E3;"E3: Gestión de Demanda (Diurno (Teletrabajo / Climatización))";Viable;"";"Perfil de consumo: cambio a diurno";8;3.52;diurno;30;0;3874.1;1907.0;1156.2;2717.9;750.8;60.6;29.8;499836;0.0;22.8;37979

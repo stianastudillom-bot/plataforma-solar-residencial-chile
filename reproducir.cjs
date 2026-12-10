@@ -1,0 +1,30 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const {runSolarSimulation}=require('./build/engine/solarCalculations');
+const {generateHourlyConsumptionSeries}=require('./build/engine/consumptionProfiles');
+const {findClosestRegionByCoords}=require('./build/data/chileRegions');
+const {calculateEconomicEvaluation}=require('./build/engine/economicEvaluation');
+const monthlyHistory=fs.readFileSync(path.join(__dirname,'Consumos_mensuales_E0.csv'),'utf8').trim().split(/\r?\n/).slice(1).map(line=>{const [month,kwh]=line.split(';');return {monthIndex:Number(month.slice(5))-1,consumptionKWh:Number(kwh),origin:'ingresado_manual'};});
+const latitude=-33.0489,longitude=-71.4428;
+const region=findClosestRegionByCoords(latitude,longitude);
+const economicParams={avoidedPurchasePriceCLPPerKWh:199.3,surplusInjectionPriceCLPPerKWh:112,initialCapexCLP:3650000,annualOpexCLP:35000,hasTariffData:true,hasCapexData:true};
+const results=[];
+for(const shadingLossPercent of [0,2]){
+ const roofConfig={usefulRoofAreaM2:100,tiltDegrees:30,azimuthDegrees:0,shadingLossPercent,panelNominalPowerW:440,panelSurfaceAreaM2:2.1,systemLossPercent:14,selectedPanelCount:8};
+ const hourlyConsumption8760=generateHourlyConsumptionSeries(monthlyHistory,'vespertino');
+ const sim=runSolarSimulation({latitude,longitude,roofConfig,hourlyConsumption8760,monthlyHourlyGHI_W_m2:region.typicalHourlyGHI_W_m2});
+ const keys=['generationKWh','consumptionKWh','selfConsumptionKWh','surplusKWh','gridImportKWh'];
+ const totals=Object.fromEntries(keys.map(k=>[k,sim.hourlyPoints.reduce((s,p)=>s+p[k],0)]));
+ const maxGen=Math.max(...sim.hourlyPoints.map(p=>Math.abs(p.generationKWh-p.selfConsumptionKWh-p.surplusKWh)));
+ const maxCons=Math.max(...sim.hourlyPoints.map(p=>Math.abs(p.consumptionKWh-p.selfConsumptionKWh-p.gridImportKWh)));
+ const annualGen=totals.generationKWh-totals.selfConsumptionKWh-totals.surplusKWh;
+ const annualCons=totals.consumptionKWh-totals.selfConsumptionKWh-totals.gridImportKWh;
+ const label=shadingLossPercent===0?'S0_documentado':'S2_reconstruido';
+ const rows=['hora_anual_0a8759;mes;dia;hora_inicio_modelo;generacion_kWh;demanda_kWh;autoconsumo_kWh;inyeccion_kWh;compra_kWh;GHI_W_m2;POA_W_m2;temperatura_ambiente_C;temperatura_celda_C;factor_temperatura;factor_perdidas'];
+ for(const p of sim.hourlyPoints)rows.push([p.hourOfYear,p.monthIndex+1,p.dayOfMonth,p.hourOfDay,...keys.map(k=>p[k]),region.typicalHourlyGHI_W_m2[p.monthIndex][p.hourOfDay],p.poaIrradianceWPerM2,p.ambientTempC,p.cellTempC,p.tempDerateFactor,p.combinedDerateFactor].join(';'));
+ fs.writeFileSync(path.join(__dirname,`E0_${label}_8760.csv`),rows.join('\n')+'\n');
+ const verification={intervals:sim.hourlyPoints.length,maxGen,maxCons,annualGen,annualCons,toleranceHourlyKWh:1e-6,toleranceAnnualKWh:1e-3,passed:sim.hourlyPoints.length===8760&&maxGen<1e-6&&maxCons<1e-6&&Math.abs(annualGen)<1e-3&&Math.abs(annualCons)<1e-3};
+ results.push({label,latitude,longitude,roofConfig,economicParams,totals,annualMetrics:sim.annualMetrics,economic:calculateEconomicEvaluation(sim.annualMetrics,economicParams),verification});
+}
+fs.writeFileSync(path.join(__dirname,'resultados_verificacion.json'),JSON.stringify(results,null,2)+'\n');
+console.log(JSON.stringify(results.map(({label,totals,annualMetrics,verification})=>({label,totals,annualMetrics,verification})),null,2));

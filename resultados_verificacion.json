@@ -1,0 +1,202 @@
+[
+  {
+    "label": "S0_documentado",
+    "latitude": -33.0489,
+    "longitude": -71.4428,
+    "roofConfig": {
+      "usefulRoofAreaM2": 100,
+      "tiltDegrees": 30,
+      "azimuthDegrees": 0,
+      "shadingLossPercent": 0,
+      "panelNominalPowerW": 440,
+      "panelSurfaceAreaM2": 2.1,
+      "systemLossPercent": 14,
+      "selectedPanelCount": 8
+    },
+    "economicParams": {
+      "avoidedPurchasePriceCLPPerKWh": 199.3,
+      "surplusInjectionPriceCLPPerKWh": 112,
+      "initialCapexCLP": 3650000,
+      "annualOpexCLP": 35000,
+      "hasTariffData": true,
+      "hasCapexData": true
+    },
+    "totals": {
+      "generationKWh": 3953.1185834951243,
+      "consumptionKWh": 1906.9999999999532,
+      "selfConsumptionKWh": 722.5740485201305,
+      "surplusKWh": 3230.544534974964,
+      "gridImportKWh": 1184.425951479852
+    },
+    "annualMetrics": {
+      "installedCapacityKWp": 3.52,
+      "panelCount": 8,
+      "requiredRoofAreaM2": 16.8,
+      "maxPanelsFit": 47,
+      "recommendedPanelsTarget": 4,
+      "annualConsumptionKWh": 1907,
+      "annualGenerationKWh": 3953.1,
+      "annualSelfConsumptionKWh": 722.6,
+      "annualSurplusKWh": 3230.5,
+      "annualGridImportKWh": 1184.4,
+      "selfSufficiencyPercent": 37.9,
+      "selfConsumptionPercent": 18.3,
+      "specificYieldKWhPerKWp": 1123,
+      "performanceRatioPR": 86
+    },
+    "economic": {
+      "isComplete": true,
+      "annualAvoidedPurchaseSavingsCLP": 144014,
+      "annualSurplusIncomeCLP": 361816,
+      "annualGrossSavingsCLP": 505830,
+      "annualNetSavingsCLP": 470830,
+      "simplePaybackYears": 7.8,
+      "paybackStatus": "recuperable",
+      "tenYearCumulativeCashFlowCLP": [
+        -3179170,
+        -2710694,
+        -2244561,
+        -1780758,
+        -1319274,
+        -860098,
+        -403217,
+        51379,
+        503702,
+        953763
+      ],
+      "twentyYearCumulativeCashFlowCLP": [
+        -3179170,
+        -2710694,
+        -2244561,
+        -1780758,
+        -1319274,
+        -860098,
+        -403217,
+        51379,
+        503702,
+        953763,
+        1401575,
+        1847147,
+        2290491,
+        2731619,
+        3170540,
+        3607268,
+        4041811,
+        4474182,
+        4904391,
+        5332450
+      ],
+      "limitationsDisclaimer": "Nota académica: La recuperación simple de la inversión (Payback) es un indicador estático que no incorpora tasa de descuento (WACC), costos de financiamiento, degradación gradual de módulos (~0.5%/año) ni reposición del inversor al año 10-12. Además, bajo Ley 20.571 los excedentes inyectados se descuentan de la facturación eléctrica mensual y su eventual pago en dinero está sujeto a las reglas de liquidación anual de la distribuidora."
+    },
+    "verification": {
+      "intervals": 8760,
+      "maxGen": 0,
+      "maxCons": 0,
+      "annualGen": 3.001332515850663e-11,
+      "annualCons": -2.9331204132176936e-11,
+      "toleranceHourlyKWh": 0.000001,
+      "toleranceAnnualKWh": 0.001,
+      "passed": true
+    }
+  },
+  {
+    "label": "S2_reconstruido",
+    "latitude": -33.0489,
+    "longitude": -71.4428,
+    "roofConfig": {
+      "usefulRoofAreaM2": 100,
+      "tiltDegrees": 30,
+      "azimuthDegrees": 0,
+      "shadingLossPercent": 2,
+      "panelNominalPowerW": 440,
+      "panelSurfaceAreaM2": 2.1,
+      "systemLossPercent": 14,
+      "selectedPanelCount": 8
+    },
+    "economicParams": {
+      "avoidedPurchasePriceCLPPerKWh": 199.3,
+      "surplusInjectionPriceCLPPerKWh": 112,
+      "initialCapexCLP": 3650000,
+      "annualOpexCLP": 35000,
+      "hasTariffData": true,
+      "hasCapexData": true
+    },
+    "totals": {
+      "generationKWh": 3874.056211825203,
+      "consumptionKWh": 1906.9999999999532,
+      "selfConsumptionKWh": 721.3083714712989,
+      "surplusKWh": 3152.7478403539444,
+      "gridImportKWh": 1185.691628528684
+    },
+    "annualMetrics": {
+      "installedCapacityKWp": 3.52,
+      "panelCount": 8,
+      "requiredRoofAreaM2": 16.8,
+      "maxPanelsFit": 47,
+      "recommendedPanelsTarget": 4,
+      "annualConsumptionKWh": 1907,
+      "annualGenerationKWh": 3874.1,
+      "annualSelfConsumptionKWh": 721.3,
+      "annualSurplusKWh": 3152.7,
+      "annualGridImportKWh": 1185.7,
+      "selfSufficiencyPercent": 37.8,
+      "selfConsumptionPercent": 18.6,
+      "specificYieldKWhPerKWp": 1100.6,
+      "performanceRatioPR": 84.3
+    },
+    "economic": {
+      "isComplete": true,
+      "annualAvoidedPurchaseSavingsCLP": 143755,
+      "annualSurplusIncomeCLP": 353102,
+      "annualGrossSavingsCLP": 496857,
+      "annualNetSavingsCLP": 461857,
+      "simplePaybackYears": 7.9,
+      "paybackStatus": "recuperable",
+      "tenYearCumulativeCashFlowCLP": [
+        -3188143,
+        -2728595,
+        -2271345,
+        -1816382,
+        -1363693,
+        -913267,
+        -465094,
+        -19161,
+        424541,
+        866026
+      ],
+      "twentyYearCumulativeCashFlowCLP": [
+        -3188143,
+        -2728595,
+        -2271345,
+        -1816382,
+        -1363693,
+        -913267,
+        -465094,
+        -19161,
+        424541,
+        866026,
+        1305303,
+        1742383,
+        2177278,
+        2609999,
+        3040556,
+        3468960,
+        3895222,
+        4319353,
+        4741363,
+        5161263
+      ],
+      "limitationsDisclaimer": "Nota académica: La recuperación simple de la inversión (Payback) es un indicador estático que no incorpora tasa de descuento (WACC), costos de financiamiento, degradación gradual de módulos (~0.5%/año) ni reposición del inversor al año 10-12. Además, bajo Ley 20.571 los excedentes inyectados se descuentan de la facturación eléctrica mensual y su eventual pago en dinero está sujeto a las reglas de liquidación anual de la distribuidora."
+    },
+    "verification": {
+      "intervals": 8760,
+      "maxGen": 0,
+      "maxCons": 0,
+      "annualGen": -4.0472514228895307e-11,
+      "annualCons": -2.97859514830634e-11,
+      "toleranceHourlyKWh": 0.000001,
+      "toleranceAnnualKWh": 0.001,
+      "passed": true
+    }
+  }
+]

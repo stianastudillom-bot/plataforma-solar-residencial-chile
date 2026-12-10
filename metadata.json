@@ -1,0 +1,6 @@
+{
+  "name": "Plataforma Solar Residencial Chile",
+  "description": "Plataforma para el dimensionamiento y evaluación técnica y económica de sistemas fotovoltaicos residenciales en Chile bajo Ley Net Billing 20.571/21.118.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

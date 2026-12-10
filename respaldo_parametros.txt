@@ -1,0 +1,17 @@
+Fuente: ZIP de Google AI Studio entregado el 10/12/2026.
+SHA-256: b49dcae3026cfb7e44e105f3ece9cfc6e4fd7a487bc0ee08623a5020bd17b369
+
+Extracto de src/data/sampleCase.ts, SAMPLE_CASE_ECONOMIC_PARAMS (no incluye datos personales):
+68: export const SAMPLE_CASE_ECONOMIC_PARAMS: EconomicParameters = {
+69:   avoidedPurchasePriceCLPPerKWh: 195.0, // CLP/kWh BT1 Enel RM
+70:   surplusInjectionPriceCLPPerKWh: 110.5, // CLP/kWh Inyección Ley 20.571
+71:   initialCapexCLP: 3650000, // Kit 3.08-3.52 kWp instalado con tramitación TE4 SEC
+72:   annualOpexCLP: 35000, // Limpieza semestral e inspección
+73:   hasTariffData: true,
+74:   hasCapexData: true,
+75:   tariffSourceNote: 'CNE 2026 - Tarifa BT1 Enel Distribución y Costo de Energía de Inyección Decreto Supremo N° 57',
+76: };
+
+Para E0, los precios energéticos son los parámetros regionales de Valparaíso en src/data/chileRegions.ts, líneas 163–175 (199,3 y 112 CLP/kWh), y no los de ese caso de ejemplo. La boleta de Chilquinta BT-1A del 24/09/2026 registra 131 kWh y $33.165 de electricidad consumida: 253,17 CLP/kWh de cargo medio de esa partida. Se mantiene 199,3 por reproducibilidad del E0 histórico. El catálogo interno ofrece referencias orientativas, no cotizaciones verificadas. CAPEX de E0: 3.650.000/3520 = 1.036,93 CLP/Wp.
+
+Código de la versión archivada: serverApi.ts contiene rutas HTTP para Gemini y PVGIS; exportService.ts contiene exportación CSV, JSON de configuración y ZIP. Su presencia no acredita integración REST externa de dimensionamiento ni pruebas de uso durante la defensa. No se atribuye validación experimental ni generación de un reporte PDF/JSON histórico. No se anexan capturas ni la boleta identificable.
